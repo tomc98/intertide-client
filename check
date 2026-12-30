@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+export BLOOD_OFFLINE=1
+blood check
+blood lint
+mkdir -p build
+blood build intertide_client.main -o build/intertide_client
+./build/intertide_client
